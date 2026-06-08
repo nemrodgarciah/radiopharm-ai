@@ -1,0 +1,26 @@
+app = "radiopharm-ai"
+
+[build]
+  dockerfile = "backend/Dockerfile"
+
+[env]
+  AI_BACKEND = "ollama"
+  DATABASE_URL = "postgresql://radiopharm:radiopharm@radiopharm-db.internal:5432/radiopharm"
+  REDIS_URL = "redis://radiopharm-redis.internal:6379/0"
+
+[[services]]
+  internal_port = 8000
+  protocol = "tcp"
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+    force_https = true
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls"]
+
+[[mounts]]
+  source = "data"
+  destination = "/app/data"
